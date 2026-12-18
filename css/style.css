@@ -1,0 +1,227 @@
+/* ==========================================================================
+   BayarKita — Custom Stylesheet
+   Mobile-First Fintech UI, Animations, Scrollbar & Print Receipt Rules
+   ========================================================================== */
+
+:root {
+  --brand-primary: #059669;
+  --brand-secondary: #0d9488;
+  --brand-surface: #ecfdf5;
+  --radius-card: 1rem;
+  --transition-fast: 180ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Prevent horizontal overflow on all viewports */
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* Smooth view entrance */
+.spa-view {
+  animation: fadeSlideUp 220ms ease-out;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Modal bottom-sheet animation on mobile */
+.modal-backdrop:not(.hidden) .modal-sheet {
+  animation: sheetUp 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes sheetUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Toast entrance */
+.toast-item {
+  animation: toastIn 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Hide scrollbar for horizontal chip/tab bars */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.45);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(5, 150, 105, 0.6);
+}
+
+/* Active navigation states */
+.nav-btn-desktop.is-active {
+  background-color: #ecfdf5;
+  color: #059669;
+}
+.dark .nav-btn-desktop.is-active {
+  background-color: rgba(16, 185, 129, 0.14);
+  color: #34d399;
+}
+.nav-btn-desktop:not(.is-active) {
+  color: #475569;
+}
+.dark .nav-btn-desktop:not(.is-active) {
+  color: #cbd5e1;
+}
+.nav-btn-desktop:not(.is-active):hover {
+  background-color: #f1f5f9;
+}
+.dark .nav-btn-desktop:not(.is-active):hover {
+  background-color: #1e293b;
+}
+
+.nav-btn-mobile.is-active {
+  color: #059669;
+  background-color: rgba(5, 150, 105, 0.09);
+}
+.dark .nav-btn-mobile.is-active {
+  color: #34d399;
+  background-color: rgba(52, 211, 153, 0.12);
+}
+.nav-btn-mobile:not(.is-active) {
+  color: #64748b;
+}
+.dark .nav-btn-mobile:not(.is-active) {
+  color: #94a3b8;
+}
+
+/* Category & mode tabs */
+.bill-cat-tab[aria-selected="true"] {
+  background-color: #059669;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(5, 150, 105, 0.22);
+}
+.bill-cat-tab[aria-selected="false"] {
+  background-color: #ffffff;
+  color: #475569;
+  border: 1px solid #e2e8f0;
+}
+.dark .bill-cat-tab[aria-selected="false"] {
+  background-color: #0f172a;
+  color: #cbd5e1;
+  border-color: #1e293b;
+}
+
+.spp-mode-tab[aria-selected="true"],
+.pulsa-tab[aria-selected="true"] {
+  background-color: #ffffff;
+  color: #059669;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+}
+.dark .spp-mode-tab[aria-selected="true"],
+.dark .pulsa-tab[aria-selected="true"] {
+  background-color: #0f172a;
+  color: #34d399;
+}
+.spp-mode-tab[aria-selected="false"],
+.pulsa-tab[aria-selected="false"] {
+  color: #64748b;
+}
+.dark .spp-mode-tab[aria-selected="false"],
+.dark .pulsa-tab[aria-selected="false"] {
+  color: #94a3b8;
+}
+
+/* Selected Payment Method Card */
+.payment-method-card.is-selected {
+  border-color: #059669;
+  box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.16);
+}
+.payment-method-card.is-selected .method-radio {
+  border-color: #059669;
+  background-color: #059669;
+}
+.payment-method-card.is-selected .method-radio::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: #ffffff;
+}
+
+/* VA Bank button active */
+.va-bank-btn.is-active {
+  border-color: #059669;
+  background-color: #ecfdf5;
+  color: #047857;
+}
+.dark .va-bank-btn.is-active {
+  border-color: #34d399;
+  background-color: rgba(16, 185, 129, 0.16);
+  color: #34d399;
+}
+
+/* Print Media Query: Only print the receipt cleanly */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  #modal-receipt {
+    position: static !important;
+    display: block !important;
+    background: transparent !important;
+    padding: 0 !important;
+  }
+
+  #modal-receipt .modal-sheet {
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1 !important;
+    max-width: 420px !important;
+    margin: 0 auto !important;
+    max-height: none !important;
+    border-radius: 12px !important;
+  }
+
+  #receipt-printable {
+    overflow: visible !important;
+  }
+}
