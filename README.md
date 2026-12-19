@@ -170,9 +170,7 @@ Bill-Payment-Top-Up-Application/
 4. Aplikasi akan aktif di `https://thioharifaisyi28-hub.github.io/Bill-Payment-Top-Up-Application/`.
 
 ### Netlify
-1. Hubungkan repository GitHub ini di dashboard **Netlify** (atau gunakan *Netlify Drop*).
-2. Biarkan *Build command* kosong dan atur *Publish directory* ke `.` (root).
-3. Klik **Deploy site**.
+1. link netlify bayarkita : `https://bayarkitarafli.netlify.app/`
 
 ---
 
